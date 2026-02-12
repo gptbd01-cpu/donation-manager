@@ -1,0 +1,5 @@
+Flask
+APScheduler
+plyer
+requests
+gunicorn

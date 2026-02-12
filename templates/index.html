@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Donation Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+<h1>🎮 Donation Manager</h1>
+
+<div class="card">
+    <form method="POST" action="/add_donor">
+        <input type="text" name="donor_name" placeholder="New Donor Name" required>
+        <button type="submit">Add Donor</button>
+    </form>
+</div>
+
+{% for donor_id, donor in donors.items() %}
+<div class="card">
+
+    <div class="donor-header">
+        <h2>{{ donor.name }}</h2>
+
+        <div class="actions">
+            <a href="/toggle/{{ donor_id }}">🗕</a>
+            <a href="/delete_donor/{{ donor_id }}">🗑</a>
+        </div>
+    </div>
+
+    <form method="POST" action="/edit_donor/{{ donor_id }}">
+        <input type="text" name="new_name" placeholder="Rename donor">
+        <button type="submit">Edit</button>
+    </form>
+
+    {% if not donor.minimized %}
+        <form method="POST" action="/add_customer/{{ donor_id }}">
+            <input type="text" name="customer_name" placeholder="Customer ID" required>
+            <button type="submit">Add Customer</button>
+        </form>
+
+        <table>
+            <tr>
+                <th>Customer</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            {% for c in donor.customers %}
+            <tr>
+                <td>{{ c.name }}</td>
+                <td>{{ c.time }}</td>
+                <td>{{ c.status }}</td>
+                <td>
+                    <a href="/complete_customer/{{ donor_id }}/{{ c.id }}">✔</a>
+                    <a href="/delete_customer/{{ donor_id }}/{{ c.id }}">❌</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
